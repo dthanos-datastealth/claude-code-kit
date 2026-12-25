@@ -1,14 +1,14 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "claude-code-kit",
-  "description": "Self-publishing marketplace for the claude-code-kit's own upgrade, rollback, status, and recipe skills.",
+  "description": "Self-publishing marketplace for the claude-code-kit's own upgrade, rollback, status, and recipe skills, and its data science agent.",
   "owner": {
     "name": "dthanos-datastealth"
   },
   "plugins": [
     {
       "name": "claude-code-kit",
-      "description": "Upgrade, rollback, status, and recipe skills for claude-code-kit installations. Provides /claude-code-kit:upgrade (intelligent merge over existing ~/.claude/), :rollback (restore specific backup), :status (drift + conflict report), and :fix-notion-mcp-port (workaround for Notion enterprise OAuth allow-list).",
+      "description": "Upgrade, rollback, status, and recipe skills for claude-code-kit installations. Provides /claude-code-kit:upgrade (intelligent merge over existing ~/.claude/), :rollback (restore specific backup), :status (drift + conflict report), and :fix-notion-mcp-port (workaround for Notion enterprise OAuth allow-list). Also provides the data-scientist agent and six skills for training data, test data and model training runs.",
       "author": {
         "name": "dthanos-datastealth"
       },

@@ -45,11 +45,79 @@ def test_plugin_manifest_present_and_valid():
     assert "description" in d
 
 
-EXPECTED_SKILLS = {"upgrade", "rollback", "status", "fix-notion-mcp-port"}
+INSTALL_SKILLS = {"upgrade", "rollback", "status", "fix-notion-mcp-port"}
+DATA_SCIENCE_SKILLS = {
+    "planning-and-writing-synthetic-data",
+    "reading-and-sealing-synthetic-data",
+    "synthetic-data-defects",
+    "paid-generation-steps",
+    "model-training-runs",
+    "sizing-training-and-test-data",
+}
+EXPECTED_SKILLS = INSTALL_SKILLS | DATA_SCIENCE_SKILLS
+DATA_SCIENTIST = PLUGIN_DIR / "agents" / "data-scientist.md"
+PROJECT_TEMPLATE = REPO / "docs" / "data-science-project-template.md"
+DATA_SCIENCE_HEADING = "## Data Science and Model Development"
+
+
+def _section(path: Path, heading: str) -> str:
+    """The text under a `##` heading, up to the next rule line or `##` heading."""
+    text = path.read_text()
+    assert heading in text, f"{path.name} has no section {heading!r}"
+    body = text.split(heading, 1)[1]
+    return re.split(r"^(?:---|## .+)$", body, maxsplit=1, flags=re.M)[0].strip()
+
+
+def test_data_scientist_agent_has_a_name_and_a_description():
+    """Claude Code loads plugin agents from agents/<name>.md and needs both fields."""
+    text = DATA_SCIENTIST.read_text()
+    assert text.startswith("---\n")
+    front = text.split("---\n", 2)[1]
+    assert re.search(r"^name: data-scientist$", front, re.M)
+    assert re.search(r"^description: \S", front, re.M)
+
+
+def test_data_scientist_agent_names_every_data_science_skill():
+    """The agent finds its skills by name, so a renamed skill must not be left behind."""
+    named = set(re.findall(r"`claude-code-kit:([a-z-]+)`", DATA_SCIENTIST.read_text()))
+    assert named == DATA_SCIENCE_SKILLS
+
+
+def test_data_scientist_agent_lists_every_source_its_skills_cite():
+    """The agent starts from a checked list instead of searching for the same sources again."""
+    link = re.compile(r"https?://[^\s)>]+")
+    listed = set(link.findall(_section(DATA_SCIENTIST, "## Sources")))
+    cited = {
+        url.replace("arxiv.org/html/", "arxiv.org/abs/")
+        for skill in DATA_SCIENCE_SKILLS
+        for url in link.findall((SKILLS_DIR / skill / "SKILL.md").read_text())
+    }
+    assert cited
+    assert not cited - listed
+
+
+def test_data_science_rule_is_the_same_in_both_instruction_files():
+    """Newer CLIs read claude/rules/, older ones read claude/CLAUDE.md."""
+    rule = _section(REPO / "claude" / "rules" / "60-kit-workflow.md", DATA_SCIENCE_HEADING)
+    legacy = _section(REPO / "claude" / "CLAUDE.md", DATA_SCIENCE_HEADING)
+    assert rule == legacy
+    assert "claude-code-kit:data-scientist" in rule
+
+
+def test_data_science_rule_stays_short():
+    """The rule loads in every session; the detail belongs in the skills."""
+    rule = _section(REPO / "claude" / "rules" / "60-kit-workflow.md", DATA_SCIENCE_HEADING)
+    assert len(rule.splitlines()) < 40
+
+
+def test_agent_and_template_agree_on_the_project_file():
+    project_file = "docs/data-science/PROJECT.md"
+    assert project_file in DATA_SCIENTIST.read_text()
+    assert project_file in PROJECT_TEMPLATE.read_text()
 
 
 def test_required_skills_present():
-    """Plugin must ship the 4 documented skills, each as skills/<name>/SKILL.md.
+    """Plugin must ship every documented skill, each as skills/<name>/SKILL.md.
 
     Claude Code discovers plugin skills only at that path; a flat
     skills/<name>.md never loads. scripts/lint-plugin-skill-layout.py enforces

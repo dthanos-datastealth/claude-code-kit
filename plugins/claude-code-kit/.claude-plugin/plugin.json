@@ -1,7 +1,7 @@
 {
   "name": "claude-code-kit",
-  "description": "Upgrade, rollback, status, and recipe skills for claude-code-kit installations.",
-  "version": "1.0.1",
+  "description": "Upgrade, rollback, status, and recipe skills for claude-code-kit installations, plus a data science agent with skills for training data, test data and model training runs.",
+  "version": "1.1.0",
   "author": {
     "name": "dthanos-datastealth"
   }

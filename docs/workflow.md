@@ -456,6 +456,28 @@ capture what it taught you.
 
 ---
 
+## Work on data and model training
+
+Data sets and training runs follow their own steps, because a test suite
+cannot tell you whether a data set is good. The `claude-code-kit:data-scientist`
+agent does this work:
+
+1. Research the question in authoritative sources and the project's history.
+2. Write the plan, with a stated basis for each sample size and threshold.
+3. Make a small pilot.
+4. Read the samples.
+5. Scale up only after the reading passes.
+6. Seal the set with a card.
+7. Train with a guard that stops a collapsing run.
+8. Judge the result on held-out data.
+9. Update the skills with what was learned.
+
+Copy `docs/data-science-project-template.md` to `docs/data-science/PROJECT.md`
+in your project so the agent knows your data sets, held-out sets and spending
+limits. Verification, review and finishing the branch still apply.
+
+---
+
 ## The loop in one paragraph
 
 Brainstorm the intent, plan and Berry-verify the plan, isolate in a

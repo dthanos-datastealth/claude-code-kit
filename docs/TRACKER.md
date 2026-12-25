@@ -3,6 +3,40 @@
 > Per-project tracker per `~/.claude/docs/tracker-system.md`. Single source of
 > truth for in-flight work, V/O findings, and iteration state.
 
+## 2026-12-25 Iter-7 — data science and model development — IN REVIEW
+
+Branch `feature/data-science-process`. Plan:
+`docs/plans/data-science-process.md` (approved 2026-12-25). Adds the
+`data-scientist` agent with its own list of checked authoritative sources, six
+data and training skills, a project file template, and a data science section in
+the global instructions. Plugin version 1.1.0.
+
+### Iter-7 Quality Loop State
+
+| Stage | Revision | Result |
+|---|---|---|
+| TDD | working tree | 8 tests RED (agent, skills, section and template missing) → GREEN |
+| Sources | working tree | 35 of 35 arXiv ids match their titles; 19 of 19 other links answered HTTP 200 |
+| Live load | working tree | Plugin loaded in a real session: the agent answered from its own source list and loaded the sizing skill; the skill edit it proposed is applied |
+| Suite | working tree | 260 passed, 1 skipped; lints clean |
+| Verification | working tree | FAIL on four text findings, all fixed (table below); 14 of 14 deliberate breaks caught by a test |
+| Optimization | working tree | APPROVED |
+
+### Iter-7 V/O findings
+
+| # | Finding | Status |
+|---|---|---|
+| V-1 | Sizing skill quoted only the lower of a paper's two results (25 examples; the biomedical set needed almost 50) | FIXED |
+| V-2 | Sizing skill left out that the 1,000 data points were generated data | FIXED |
+| V-3 | Tuning on held-out data was forbidden but no validation set was named, and one rule broke the ban | FIXED in the agent, two skills and the template |
+| V-4 | Two reading minimums had no stated basis | FIXED: one computed, one marked as a working assumption |
+
+### Iter-7 decisions
+
+- The new section stands last in `claude/CLAUDE.md`: the upgrade merge appends
+  new sections at the end, and a clean upgrade must equal the template.
+- A person approves the push and the pull request (public repository).
+
 ## 2026-09-26 Iter-6 — project website — READY FOR PR
 
 Branch `feature/pages-site`. Plan: `docs/plans/pages-site.md`. A GitHub

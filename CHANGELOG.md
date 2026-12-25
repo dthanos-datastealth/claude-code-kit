@@ -9,11 +9,11 @@ is not an accident, but it does surprise people, so:
 | What | Scheme | Example | Means |
 |---|---|---|---|
 | Repo tags | `vMAJOR.MINOR` | `v0.9` | A marked point in the repo's history — usually a release boundary or a pre-promote snapshot |
-| Kit plugin | semver, in `plugins/claude-code-kit/.claude-plugin/plugin.json` | `1.0.1` | The version Claude Code sees for the `claude-code-kit` plugin. Bumped when the plugin's own skills change; the `-rc.N` suffix is dropped on promote to `main` |
+| Kit plugin | semver, in `plugins/claude-code-kit/.claude-plugin/plugin.json` | `1.1.0` | The version Claude Code sees for the `claude-code-kit` plugin. Bumped when the plugin's own skills change; the `-rc.N` suffix is dropped on promote to `main` |
 | Doc-only edits | untagged | — | Rule and documentation changes that do not alter the `install.sh` contract |
 
 The repo tag being lower than the plugin version (`v0.9` against plugin
-`1.0.1`) is expected and does not mean the kit is pre-1.0 — they count
+`1.1.0`) is expected and does not mean the kit is pre-1.0 — they count
 different things.
 
 Earlier tags used a `vYYYY.MM.DD` date scheme (`v2026.05.27`). That is
@@ -30,6 +30,15 @@ retired; existing tags are left alone rather than rewritten.
 - The `site-media` tag and release store the website's demo video; the
   Pages deploy copies it into the site so it is served as `video/mp4`. The
   tag is not a version and follows neither tag scheme above.
+- Data science agent `claude-code-kit:data-scientist`, for all work on
+  training, test and verification data and on model training runs. It carries
+  a checked list of authoritative sources and six skills:
+  `planning-and-writing-synthetic-data`, `reading-and-sealing-synthetic-data`,
+  `synthetic-data-defects`, `paid-generation-steps`, `model-training-runs`
+  and `sizing-training-and-test-data`. The rule that routes data work to it is
+  in `claude/rules/60-kit-workflow.md` and the legacy template; a project keeps
+  its own facts in a file started from `docs/data-science-project-template.md`.
+  Kit plugin version 1.1.0.
 
 ### Changed
 - TDD guidance is now proportional to the change and cites its sources:

@@ -30,7 +30,7 @@ list, re-run `install.sh` — `kit_copy_docs` populates it.
 | **huggingface-skills** | Any ML-engineering task touching the Hub. |
 | **claude-md-management** | `/revise-claude-md` at the end of a session that discovered new patterns. |
 | **remember** (`/remember`) | Session end with work mid-flight. |
-| **claude-code-kit** | This kit's own plugin. `/claude-code-kit:status` reports the installed channel, version and commit; `:upgrade` and `:rollback` drive the upgrade scripts; `:fix-notion-mcp-port` repairs the Notion re-auth port. |
+| **claude-code-kit** | This kit's own plugin. `/claude-code-kit:status` reports the installed channel, version and commit; `:upgrade` and `:rollback` drive the upgrade scripts; `:fix-notion-mcp-port` repairs the Notion re-auth port. Also ships the data science agent and its six skills (see "Data Science and Model Development"). |
 | **andrej-karpathy-skills** | Always on. Reduces overcomplication and unstated assumptions. |
 | **caveman** | Opt-in terse output when token cost dominates. Never overrides the mandatory rules above — it compresses how work is reported, not whether it meets the gates. |
 | **spec-kit** | Optional spec-first alternative for greenfield or multi-contributor work. The full playbook, including where this kit is stricter than upstream, is in `~/.claude/docs/tools/spec-kit.md`. Do not run it and `/feature-dev` for the same feature. |
