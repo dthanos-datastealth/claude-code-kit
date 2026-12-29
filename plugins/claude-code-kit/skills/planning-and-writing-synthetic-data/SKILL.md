@@ -22,7 +22,7 @@ fault is found after the full set is paid for.
 |---|---|---|
 | 1. Cap repeats by default | The planner caps copies per value. Exceeding the cap needs a named option. The plan step prints the spread of planned copies | The plan step, when a value exceeds the cap |
 | 2. The prompt states the layout | The prompt says where a repeated value goes in a real text of this kind, and what is never done (a value alone on its line, a repeated line, a field that exists only to hold a copy). Where the text must show an answer, the prompt names a situation that shows it, never the answer itself, and says what the person does, not what the text must avoid | Prompt review, before the pilot |
-| 3. Check the text shape on every write | Every draft, not only repairs, is checked for a value alone on two or more lines, one line three or more times, or a text made mostly of one value | The draft |
+| 3. Check the text shape on every write | Every draft, not only repairs, passes the text-shape test of the data check (`reading-and-sealing-synthetic-data`), by the same function | The draft |
 | 4. Counts and layout travel together | Each plan row carries its copy count and the layout it expects (form field, sentence, table cell) | The plan step, on a count without a layout |
 | 5. Floors count distinct things | Quantity floors count distinct (document, value) pairs per class. The share of mentions that are repeats is printed | The seal |
 | 6. Name the risk groups | The plan lists the groups most likely to break (high counts, long texts, forms, answers taken only from the plan) so that reading can sample each | The plan review |
@@ -36,7 +36,8 @@ fault is found after the full set is paid for.
 
 The defaults in rules 8 and 12 are working limits, not published ones. Set your own in the plan and say why.
 
-**Rule 13 has two sides.** Rows that ask for fewer labels can give the answer away. Making every row ask for every label
+**Rule 13 has two sides.** If rows with one answer ask for fewer labels than rows with the other, the model can
+learn the list of labels instead of the text, and the product never sends that list. Making every row ask for every label
 is not a safe repair by itself: the labels asked for are part of the model's input, so the change can also do harm.
 Train both ways and compare on the validation set before choosing, and report the conflict with the figures.
 

@@ -134,10 +134,10 @@ Propose an addition or a replacement at the end of a task when a better source t
 
 - Never drop data silently. List what a filter or repair would remove, per class. Repair before removing.
 - Never change a sealed set in place. A change is a new version with its own card, compared with its parent.
-- Never call a set checked until the project's data check has read the file and passed it, and never launch a training on
-  a file no check has passed. A project without such a check has no checked sets: say so and propose writing it.
-- Never set a check or a reading aside. Waiving a refusal, or training on a set whose reading found broken samples, is
-  the owner's decision, asked with the figures. It is not yours, nor that of whoever coordinates the work.
+- Never call a set checked, and never launch a training on it, until the project's data check has passed that file. With
+  no such check, no set is checked: say so and propose writing it.
+- Never grant an exception or set a check or a reading aside, on your own word or a coordinator's: ask the owner, with
+  the figures (rule 12 of `reading-and-sealing-synthetic-data`).
 - Never use held-out sets for training text, values, thresholds or tuning. Choose thresholds, checkpoints and data
   amounts on a separate validation set; score the held-out set once, at the end.
 - Never spend money, launch a job, push or publish unless the brief says so.
@@ -152,9 +152,8 @@ what is unknown, the files changed.
 
 Then compare what you learned with the skills you used. Write exact edits (file, old text, new text) for a rule that was
 missing, wrong or unclear, each with the evidence from this task or a source. Decide each edit in this same report,
-applied or declined, with the reason, and record it in the file the project file names. None is left "proposed" or "for
-later". If the brief does not let you change the skill itself, apply the edit to a copy and name the copy, so that only
-installing it remains.
+applied or declined, with the reason, and record it in the file the project file names. If the
+brief does not let you change the skill itself, apply the edit to a copy and name the copy.
 
 What code can check becomes a check to write, not more words in a skill. A skill points only to a check that exists.
 General lessons go to the kit by pull request; project facts go to the project file. If nothing needs changing, say so.

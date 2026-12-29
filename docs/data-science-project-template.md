@@ -52,7 +52,7 @@ Rows are read beside this before a set is sealed.
 - Command that checks and seals a set:
 - Command that checks a file before a training launch, and what makes the training job refuse an unchecked file:
 - Checks still to write:
-- The owner, who alone may waive a refusal or set a reading aside:
+- The owner, who alone may grant an exception, waive a refusal or set a reading aside:
 
 | Date | Waiver or exception | File checksum and rows | Reason | Decided by |
 |---|---|---|---|---|

@@ -17,7 +17,7 @@ samples instead of dropping them, and fix the default so that the next set is cl
 | 1. Scan every sibling set, by kind of fault | Name the kind of fault, not only the case seen. The check that finds it runs over every set from the same planner, writer or labeller, held-out sets and earlier versions included. Counts are listed per set. A search's hits are a floor: a reader answers a random sample of what it did not flag | Closing the defect, and the next build or training |
 | 2. Record it on the card | The defect goes on the card of each affected set, as an open item, on the day it is found. The project's check refuses a card with an open item (`reading-and-sealing-synthetic-data`) | Sealing, training on or scoring with the set |
 | 3. Repair, do not drop | Broken samples are rewritten or relabelled. Removing any needs a written decision by the owner of the data | The rebuild, when samples are missing |
-| 4. Nothing is dropped against the parent version | The project's check compares sample ids, texts, answers and counts per class with the parent file. A fall passes only by an exception that names exactly the rows and the reason | The build and the seal |
+| 4. Nothing is dropped against the parent version | The project's check compares sample ids, texts, answers and counts per class with the parent file. A fall passes only by an exception (rule 11 of `reading-and-sealing-synthetic-data`) | The build and the seal |
 | 5. Fix the default | The generator is changed so that a run with no options produces clean data | Closing the defect |
 | 6. One check, one place | The rule that defines the defect lives in one function used by the writer, the seal and the scan | The review, on a second copy |
 

@@ -21,7 +21,7 @@ the global instructions. Plugin version 1.1.0.
 | Suite | working tree | 260 passed, 1 skipped; lints clean |
 | Verification | working tree | FAIL on four text findings, all fixed (table below); 14 of 14 deliberate breaks caught by a test |
 | Optimization | working tree | APPROVED |
-| Rules from faults seen in use | working tree | Added: a data check that blocks at the seal and the launch, rows read beside a product request, risk groups, exceptions that name rows, owner's waivers, skill edits decided at each hand-back, jobs that outlive their launcher. Suite 260 passed, 1 skipped; 24 of 24 deliberate breaks caught; lints clean. No separate V/O review of this change yet |
+| Rules from faults seen in use | working tree | Added: a data check that blocks at the seal and the launch, rows read beside a product request, risk groups, exceptions that name rows, owner's waivers, skill edits decided at each hand-back, jobs that outlive their launcher. Suite 260 passed, 1 skipped; 24 of 24 deliberate breaks caught; lints clean. V and O reviews ran on this change: V found four concerns, O five fixes worth making; all applied and checked directly. The owner now approves each exception, one text-shape rule serves writer, seal and scan, a first version and a small risk group have a way through, and repeated text is cut |
 
 ### Iter-7 V/O findings
 

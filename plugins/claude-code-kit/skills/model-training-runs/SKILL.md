@@ -15,7 +15,7 @@ line.
 
 | Check | How |
 |---|---|
-| The training file passed the data check | The project's check (`reading-and-sealing-synthetic-data`) runs on the bytes that are sent, and the job refuses a file no check has passed. A run record that says nothing about the check is a refusal. A waiver is the owner's, with name, date and reason. No value from a held-out set appears in the file |
+| The training file passed the data check | The project's check (`reading-and-sealing-synthetic-data`) runs on the bytes that are sent, and the job refuses a file no check has passed. A run record that says nothing about the check is a refusal. Only the owner waives a refusal (rule 12 there). No value from a held-out set appears in the file |
 | The learning rate comes from this model's recipe | Read the model's own config or card and the library's default, and cite the line. Do not copy another model's rate |
 | The library's failure behaviour is known | Read the code of the version the job installs. Does it raise, skip the batch, or zero the loss on an out-of-memory or non-finite step? |
 | A guard is wired in | On each logged step it sees step, loss and gradient norm, and stops the run on the conditions below |
@@ -58,9 +58,8 @@ climbing from its lowest point is a reason to stop now, not at the end.
 - **Split the score** by values seen in training and values never seen, and by how the text arrives (typed, file,
   scan). A group nobody measured is "not tested", not "passed".
 - **Compare at a fixed false-alarm rate.** Two models at different rates cannot be ranked on what they catch.
-- **Do not tune on the held-out set.** Choosing a threshold or a checkpoint on it uses it up.
-  Choose thresholds, checkpoints and data amounts on a separate validation set; score the held-out set once, at the
-  end.
+- **Do not tune on the held-out set.** Choose thresholds, checkpoints and data amounts on a separate validation set;
+  score the held-out set once, at the end.
 
 ## Red flags (stop)
 
@@ -70,8 +69,6 @@ climbing from its lowest point is a reason to stop now, not at the end.
 | "Same family, same learning rate" | Each checkpoint has its own recipe |
 | "An out-of-memory error would crash the job" | Some trainers skip the batch and go on |
 | "I will look at the curve when it finishes" | That is hours of spend on a dead run |
-| "The merged model equals the adapter, so it works" | Two empty outputs are equal. Count the answers against the base |
-| "The set is sealed, so it can be trained on" | Sealed is not checked. Run the check on the file you send |
 | "I started it detached" | Did you see a job go on after its launcher was killed? |
 | "I read the library's source" | The installed version, or another one? |
 | "The average went up" | Which class went down? |
