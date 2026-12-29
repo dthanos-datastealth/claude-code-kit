@@ -38,7 +38,9 @@ retired; existing tags are left alone rather than rewritten.
   and `sizing-training-and-test-data`. The rule that routes data work to it is
   in `claude/rules/60-kit-workflow.md` and the legacy template; a project keeps
   its own facts in a file started from `docs/data-science-project-template.md`.
-  Kit plugin version 1.1.0.
+  A set is not called checked until a check the project writes has read the
+  file, a training launch refuses a file no check has passed, and only the
+  owner of the data may waive a refusal. Kit plugin version 1.1.0.
 
 ### Changed
 - TDD guidance is now proportional to the change and cites its sources:

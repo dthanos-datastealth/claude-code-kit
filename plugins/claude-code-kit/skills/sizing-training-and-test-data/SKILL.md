@@ -35,7 +35,8 @@ Also:
   ([NIST](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)).
 - The cases must be independent. Ten values in one document are not ten cases if they fail together.
 - The claim covers one group. A mark per class needs the cases per class.
-- Many classes at once: some will fail by chance. Decide before the test how that is handled.
+- Many classes at once: some will fail by chance. Give the chance of passing bad data, and of failing good data, for one
+  class and for all classes together. Decide before the test how that is handled.
 - Set size, mark and stop rule before looking. Looking early and stopping on a good result breaks the confidence.
 
 ## Training data: what published work says

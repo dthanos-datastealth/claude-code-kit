@@ -14,10 +14,10 @@ samples instead of dropping them, and fix the default so that the next set is cl
 
 | Rule | What is checked | What stops |
 |---|---|---|
-| 1. Scan every sibling set | The check that finds the defect runs over every set from the same planner, writer or labeller, held-out sets included. Counts are listed per set | Closing the defect |
-| 2. Record it on the card | The defect goes on the card of each affected set, as an open item, on the day it is found | Training on or scoring with the set |
+| 1. Scan every sibling set, by kind of fault | Name the kind of fault, not only the case seen. The check that finds it runs over every set from the same planner, writer or labeller, held-out sets and earlier versions included. Counts are listed per set. A search's hits are a floor: a reader answers a random sample of what it did not flag | Closing the defect, and the next build or training |
+| 2. Record it on the card | The defect goes on the card of each affected set, as an open item, on the day it is found. The project's check refuses a card with an open item (`reading-and-sealing-synthetic-data`) | Sealing, training on or scoring with the set |
 | 3. Repair, do not drop | Broken samples are rewritten or relabelled. Removing any needs a written decision by the owner of the data | The rebuild, when samples are missing |
-| 4. Compare what went in with what came out | Sample ids and counts per class, before and after. Every fall is listed with its cause | The seal |
+| 4. Nothing is dropped against the parent version | The project's check compares sample ids, texts, answers and counts per class with the parent file. A fall passes only by an exception that names exactly the rows and the reason | The build and the seal |
 | 5. Fix the default | The generator is changed so that a run with no options produces clean data | Closing the defect |
 | 6. One check, one place | The rule that defines the defect lives in one function used by the writer, the seal and the scan | The review, on a second copy |
 
@@ -47,6 +47,8 @@ The scan is cheap; a second training run is not.
 ## Red flags (stop)
 
 - "Only a few samples are affected." In this set. What about the others?
+- "The search found them all." Its hits are a floor (rule 1).
+- "It is noted in the tracker." A note stops nothing. Put it on the card (rule 2).
 - "Filter them out." Which classes lose labels, and how many?
 - "The counts fell, so data was lost." Count distinct pairs first.
 - "The model will average it out." Name the evidence, or repair.

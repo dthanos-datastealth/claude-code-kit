@@ -15,7 +15,8 @@ work on training, test and verification data and on model training runs.
 It carries a checked list of authoritative sources and six skills:
 `planning-and-writing-synthetic-data`, `reading-and-sealing-synthetic-data`,
 `synthetic-data-defects`, `paid-generation-steps`, `model-training-runs`
-and `sizing-training-and-test-data`.
+and `sizing-training-and-test-data`. The skills say what a project's data
+check must refuse; the project writes that check, the kit does not ship one.
 The plugin owns no MCP servers — only an agent, skills and supporting scripts.
 
 **Why it's in this kit:**

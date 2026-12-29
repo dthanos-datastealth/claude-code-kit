@@ -19,6 +19,8 @@ Last checked: YYYY-MM-DD, by whom
 
 ## Data sets
 
+Status is one of: draft; sealed, not checked; checked (the data check has read this version of the file and passed it).
+
 | Name | Purpose (training, validation, testing, verification) | Where it is | Card | Status |
 |---|---|---|---|---|
 | | | | | |
@@ -35,6 +37,30 @@ Never used for training text, values, thresholds or tuning.
 
 - The classes and the written rule for each, with a link:
 - What to do when the text does not settle it:
+
+## What the product sends the model
+
+Rows are read beside this before a set is sealed.
+
+- A real request, or where to find one (no personal data here):
+- The labels it asks for, how it cuts a long text, and what it expects back:
+
+## The data check
+
+`claude-code-kit:reading-and-sealing-synthetic-data` says what it must refuse. The project writes it.
+
+- Command that checks and seals a set:
+- Command that checks a file before a training launch, and what makes the training job refuse an unchecked file:
+- Checks still to write:
+- The owner, who alone may waive a refusal or set a reading aside:
+
+| Date | Waiver or exception | File checksum and rows | Reason | Decided by |
+|---|---|---|---|---|
+| | | | | |
+
+## Skill edits
+
+- File that records each proposed skill edit as applied or declined, with the reason:
 
 ## Earlier results and decisions
 
@@ -55,4 +81,4 @@ Papers, model cards and standards this project relies on, each with a link and t
 
 ## Commands
 
-- Build, check, seal, train, score:
+- Build, train, score:

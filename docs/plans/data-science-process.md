@@ -26,7 +26,7 @@ File: `plugins/claude-code-kit/agents/data-scientist.md`. It is called as `claud
 - It ships with the list of authoritative sources its skills rest on, each opened and checked. A test fails when a
   skill cites a source the agent does not list.
 - It never drops data silently, never changes a sealed set in place, and never tunes on a held-out set.
-- It ends each piece of work with proposed skill changes, each tied to the evidence that prompted it.
+- It ends each piece of work by deciding each skill change, applied or declined, tied to the evidence that prompted it.
 
 ### 2. The skills
 
@@ -72,7 +72,9 @@ data, update the skills.
 - **Existing plugin, not a new one.** Users get the agent through the normal upgrade, and the installer does not
   change. The cost is that the skill descriptions load for users who do no data work.
 - **A section in an existing rules file, not a new file.** The installer and its tests list rule files by name.
-- **A written rule, not a hook.** Nothing stops a session that ignores the rule. A hook can follow if that happens.
+- **A written rule in the kit, and a check in the project.** Nothing in the kit stops a session that ignores the rule.
+  The skills therefore ask each project for a check that reads the file, refuses a faulty one at the seal, and is asked
+  for again at the training launch. The kit says what it must refuse; only the project can write it.
 
 ## Files
 

@@ -467,14 +467,20 @@ agent does this work:
 3. Make a small pilot.
 4. Read the samples.
 5. Scale up only after the reading passes.
-6. Seal the set with a card.
-7. Train with a guard that stops a collapsing run.
-8. Judge the result on held-out data.
-9. Update the skills with what was learned.
+6. Read each risk group, and read rows beside a real request of the product.
+7. Run the project's data check on the file, then seal the set with a card.
+8. Train with a guard that stops a collapsing run. The launch refuses a file
+   no check has passed.
+9. Judge the result on held-out data.
+10. Decide each skill edit: applied or declined, with the reason.
+
+The kit does not ship the data check. Your project writes it, and the skill
+`reading-and-sealing-synthetic-data` says what it must refuse. Only the owner
+of the data may waive a refusal.
 
 Copy `docs/data-science-project-template.md` to `docs/data-science/PROJECT.md`
-in your project so the agent knows your data sets, held-out sets and spending
-limits. Verification, review and finishing the branch still apply.
+in your project so the agent knows your data sets, held-out sets, data check
+and spending limits. Verification, review and finishing the branch still apply.
 
 ---
 

@@ -1,14 +1,35 @@
 ---
 name: reading-and-sealing-synthetic-data
-description: Use when deciding whether generated or relabelled data is good enough to scale up, seal, train on or score with, when choosing how many samples to read by hand, when setting up blind readers, when writing or checking a data set card, or when reviewing a change that produces data.
+description: Use when deciding whether generated or relabelled data is good enough to scale up, seal, train on or score with, when choosing how many samples to read by hand, when setting up blind readers, when writing the check a data file must pass, when writing or checking a data set card, when an exception or a waiver is proposed, or when reviewing a change that produces data.
 ---
 
 # Reading and sealing synthetic data
 
 ## Core principle
 
-Nobody knows what is in a data set until someone reads it. Passing checks show that the checks passed. Read a sample
-of the right size, record the reading, and seal only what has a reading on file.
+Nobody knows what is in a data set until someone reads it, and no set is called checked until code that reads the file
+has passed it. Read a sample of the right size, record the reading, run the check, and seal only what passes both.
+
+## The check that blocks
+
+The kit does not ship this check: the project writes it, because only the project knows its labels and its product.
+The project file names the command. If there is none, say so, call no set checked, and propose writing it.
+
+One command reads the rows of the file, exits non-zero, and names every problem. It refuses:
+
+| Subject | Refused |
+|---|---|
+| The file | No rows, or a form the check cannot read |
+| Labels | A label the product never asks for; requested labels that give the answer away; a class taught with one answer only, unless an exception gives the reason |
+| Text shape | A text with one value alone on two or more of its lines. A repeated line is counted for the reader, since sound forms repeat lines |
+| The parent version | A missing row, a changed text or answer, a class with fewer values. The card holds the parent's checksum; a copy of the file itself is no parent |
+| The readings | No reading, one made on another version of the file, a group read short, a broken sample |
+| The card | A required field missing, or an open item |
+
+- **At the seal**, the check writes its figures into the card. Nobody types them in.
+- **At the launch**, it runs again on the bytes that are sent. The training job refuses a file no check has passed.
+- **On an older set**, it runs and records the result without changing the set. Until then, say "sealed, not checked".
+- **On itself**: plant each fault in a copy of a sound file and see it refused. A check nobody saw fail proves nothing.
 
 ## How many to read
 
@@ -32,20 +53,28 @@ The table applies to **each group** you want to speak about. Sixty samples over 
 | Rule | What is checked | What stops |
 |---|---|---|
 | 1. Read before scaling | At least 60 pilot samples, read in full | The full write |
-| 2. Read each risk group before sealing | At least 30 per group the plan named as risky (95% chance to meet a fault present in 10% of samples), more when the table asks for it | The seal |
-| 3. A reading is a record | A file with the ids, the reader, the verdict and the reason per sample, and the draw's seed | The seal, without the file |
+| 2. Read each risk group before sealing | At least 30 per group the plan named as risky (95% chance to meet a fault present in 10% of samples), more when the table asks for it, beside the random sample. An answer taken only from the plan is a risk group: read the text behind it. No check can know a group you did not name | The seal |
+| 3. A reading is a record | A file that starts with the checksum of the file read, the draw's seed, the population, the share not to be missed, the sample size, the groups and the reader; then the id, verdict and reason per sample, written as each is read. Any later change of the file makes the reading old | The seal, without a reading of this version |
 | 4. Readers answer before they see the label | The reader gives their own answer first; the stored label is compared afterwards | The reading, when the label was visible |
 | 5. Two readers for judgement calls | Two readers work apart; disagreements are listed and settled against the written rule | The seal, with open disagreements |
-| 6. Known answers in a blind label reading | Each packet carries items with settled answers on both sides. The pass mark, and the chance a careless reader reaches it, are computed first. Read the text behind any answer taken only from the plan | Any label correction from a packet below the mark; a new reader rereads it |
-| 7. The text-shape check runs again at the seal | The whole set, not only new samples | The seal |
-| 8. Held-out sets pass the same gates | Test data gets the same reading as training data | Any score reported from the set |
-| 9. A review of a data change reads data | The reviewer reads at least 20 samples (working assumption), not only the code | The approval |
+| 6. Known answers in a blind label reading | Each packet carries items with settled answers on both sides. The pass mark, and the chance a careless reader reaches it, are computed first | Any label correction from a packet below the mark; a new reader rereads it |
+| 7. The readers' brief is held against the plan | Before the draw, one packet is read whole and each line of the brief is set beside the plan's rule and the owner's decision, exceptions included. A line you derived is marked so, and the owner confirms it | The draw |
+| 8. Rows are read beside a real request of the product | At least 30 drawn rows (the basis of rule 2), each as the model receives it, beside a request the product sent for the same kind of text. Per row: what the product asks and the row does not, how the product cuts the text, what it expects back, whether the text alone gives the answer | The seal |
+| 9. Held-out sets pass the same gates | Test data gets the same check and reading as training data. An answer key changes only where a reading of the text supports the other answer, and every changed answer is read | Any score reported from the set |
+| 10. A review of a data change reads data | The reviewer reads at least 20 samples (working assumption), not only the code | The approval |
+| 11. An exception names its rows | It gives what it allows, the reason, exactly the rows it excuses, and the checksum of the one file version it holds for. It goes on the card. One that matches nothing, or fewer or more rows than it names, is refused | The seal and the launch |
+| 12. Setting a check or a reading aside is the owner's decision | Waiving a refusal, setting a reading's result aside, or training on a set whose reading found broken samples is asked of the owner, with the figures; the record holds who, when and why. Neither the agent nor its coordinator decides | The seal and the launch |
 
 Do not re-judge a sample to change its verdict. A changed rule means a new reading of a new draw.
 
+**What rule 8 finds.** A row can be sound, with a true label, and still teach the wrong thing. If rows with one answer
+ask for fewer labels than rows with the other, the model can learn the list of labels instead of the text, and the
+product never sends that list. If there is no product yet, use the request as specified and say so on the card.
+
 When the reader is a model, check it on samples with known answers first. Models can prefer their own text
 ([2404.13076](https://arxiv.org/abs/2404.13076)) and the position of an answer
-([2406.07791](https://arxiv.org/abs/2406.07791)): use a different model from the writer and vary the order.
+([2406.07791](https://arxiv.org/abs/2406.07791)): use a different model from the writer and vary the order. A judge
+model's score is not a reading.
 
 ## What the card records
 
@@ -55,10 +84,12 @@ Follow [Datasheets for Datasets](https://arxiv.org/abs/1803.09010),
 
 - name, purpose, and whether it is for training, testing or verification
 - how it was made: source, writer model, prompt version, seed, code revision
+- the parent version and its checksum
 - counts per class, as distinct (document, value) pairs, and the change from the previous version
 - labels per answer for each class, and the reason for any one-sided class
-- the reading: sample size, draw, verdicts, interval, link to the record
-- known defects and what is not covered (a format nobody read is "not tested")
+- the check: its version, its figures, each exception and waiver
+- the readings: sample size, draw, groups, verdicts, interval, link to the record
+- known defects, open items, and what is not covered (a format nobody read is "not tested")
 - licence, and a checksum per file
 
 A sealed set is never edited in place. A repair makes a new version with its own card.
@@ -66,7 +97,9 @@ A sealed set is never edited in place. A repair makes a new version with its own
 ## Red flags (stop)
 
 - "The automated checks pass." They test what someone thought of. Read.
-- "We read some." How many, from which group, drawn how, recorded where?
+- "The card verifies, so the set is checked." Fields and checksums say nothing about the rows. Run the check.
+- "We read some." How many, from which group, drawn how, recorded where, on this version of the file?
+- "The coordinator accepted it." Rule 12: the owner, with the figures.
 - "It is only the test set." Published benchmarks contain
   [label errors](https://arxiv.org/abs/2103.14749) large enough to change which model looks best.
 - "The reader agreed with the label." Did the reader see it first?
