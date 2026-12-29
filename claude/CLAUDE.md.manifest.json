@@ -34,6 +34,11 @@
       "match": "prefix"
     },
     {
+      "heading": "## Data Science and Model Development",
+      "depth": 2,
+      "match": "exact"
+    },
+    {
       "heading": "## Explanatory Output Style",
       "depth": 2,
       "match": "exact"

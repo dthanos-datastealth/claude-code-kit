@@ -17,6 +17,7 @@ TOP_LEVEL_DOCS=(
     "corporate-tls.md"
     "memory-system.md"
     "tracker-system.md"
+    "data-science-project-template.md"
 )
 
 kit_copy_docs() {

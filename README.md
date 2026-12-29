@@ -41,7 +41,7 @@ flowchart LR
     mem[claude/memory/MEMORY.md<br/>auto-memory index]
     docs[docs/<br/>philosophy · workflow · verification-standards ·<br/>prereqs · corporate-tls · memory-system ·<br/>tracker-system · tools/ ×24]
     sc[scripts/<br/>merge-settings · intelligent-settings-merge · intelligent-claude-md-merge · upgrade ·<br/>lint-scrubbing · lint-tools-docs · lint-plugin-marketplaces · lint-mcp-hardcoded-paths · lint-plugin-skill-layout · lint-merge-policy ·<br/>diff-against-live · mutate · verify-install · build-site ·<br/>test-install-isolated · test-upgrade-isolated]
-    tests[tests/<br/>255 pytest cases ·<br/>isolated-HOME harness]
+    tests[tests/<br/>261 pytest cases ·<br/>isolated-HOME harness]
   end
 
   cmd -->|preflight| pre{All prereqs on PATH?}
@@ -249,7 +249,8 @@ local spec or the diff.
 | Layer | Contents |
 |---|---|
 | **Workflow** | Rule files in `~/.claude/rules/` enforcing TDD-first, evidence-before-assertions, the MANDATORY code-search order (`graph_continue` → LSP → Read/Grep — bash grep/find/cat/sed/awk forbidden), Berry as a hard gate, and the optional spec-kit layer with a 9-step agent playbook. |
-| **Plugins (22)** | 17 from `anthropics/claude-plugins-official`: superpowers, feature-dev, code-simplifier, context7, claude-md-management, frontend-design, explanatory-output-style, notion, gopls-lsp, typescript-lsp, **jdtls-lsp** (Java), playwright, chrome-devtools-mcp, microsoft-docs, huggingface-skills, security-guidance, remember. 1 from `Optimal-AI/optibot-skill`: optibot (performance review). 1 from `dthanos-datastealth/hallbayes`: berry (evidence verifier; this is a Claude-Code-packaged fork of upstream `leochlon/hallbayes`). 1 from `multica-ai/andrej-karpathy-skills`. 1 from `JuliusBrussee/caveman`: caveman (token-savings terse-output mode). 1 from `dthanos-datastealth/claude-code-kit` (self-published): claude-code-kit (the kit's own upgrade/rollback/status/fix-notion-mcp-port skills — see `docs/upgrading.md`). |
+| **Plugins (22)** | 17 from `anthropics/claude-plugins-official`: superpowers, feature-dev, code-simplifier, context7, claude-md-management, frontend-design, explanatory-output-style, notion, gopls-lsp, typescript-lsp, **jdtls-lsp** (Java), playwright, chrome-devtools-mcp, microsoft-docs, huggingface-skills, security-guidance, remember. 1 from `Optimal-AI/optibot-skill`: optibot (performance review). 1 from `dthanos-datastealth/hallbayes`: berry (evidence verifier; this is a Claude-Code-packaged fork of upstream `leochlon/hallbayes`). 1 from `multica-ai/andrej-karpathy-skills`. 1 from `JuliusBrussee/caveman`: caveman (token-savings terse-output mode). 1 from `dthanos-datastealth/claude-code-kit` (self-published): claude-code-kit (the kit's own upgrade/rollback/status/fix-notion-mcp-port skills — see `docs/upgrading.md` — and its data science agent). |
+| **Data science agent** | `claude-code-kit:data-scientist` does all work on training, test and verification data and on model training runs. It ships with a checked list of authoritative sources and six skills (planning, reading and sealing, defects, paid steps, training runs, sample sizes). A data question reaches you only with measured figures, sources, a recommendation and its cost. |
 | **Berry verifier** | Defaults to OpenRouter `openai/gpt-4o-mini` (configured via `~/.berry/config.json` + `~/.berry/mcp_env.json`); self-hosted `llama.cpp` remains supported as the offline alternative. |
 | **Memory system** | `MEMORY.md` index template at `~/.claude/memory/`, plus `docs/memory-system.md` explaining the 4 memory types (user, feedback, project, reference), the index format, and the 200-line cap. |
 | **Tracker discipline** | The kit's quality loop runs on a coupled `Task` tool + `docs/TRACKER.md` substrate: agents claim work, surface findings as new tasks, and update `docs/TRACKER.md` in lockstep so any human reads one file to see full multi-iteration state. `claude/CLAUDE.md` ships the Phase Start Protocol (EnterPlanMode → approval → execute), Pre-Dispatch Protocol (coordinator creates Dev + V + O tasks upfront), Verification Agent Protocol (steps A–G including hot-path `[WIRE-PATH MISS]` check), and Optimization Agent Protocol (dual-graph + LSP redundancy check, plus the redundant-WORK hunt that catches a step re-running an expensive call an earlier step already made). `docs/tracker-system.md` is the full schema + examples. |
@@ -742,7 +743,7 @@ claude-code-kit/
 ├── install.sh                         Bootstrap entry point
 ├── uninstall.sh                       Restore from latest backup
 ├── pyproject.toml                     pytest config
-├── .github/workflows/ci.yml           shellcheck + lints + 255 pytest cases
+├── .github/workflows/ci.yml           shellcheck + lints + 261 pytest cases
 ├── .github/workflows/pages.yml        Builds site/ from the docs and deploys it to GitHub Pages
 ├── claude/                            Files copied/merged into ~/.claude/
 │   ├── CLAUDE.md                      Scrubbed opinionated template (legacy merge path)
@@ -757,6 +758,7 @@ claude-code-kit/
 │   ├── corporate-tls.md               CA bundle setup for intercepted networks
 │   ├── memory-system.md               Auto-memory schema and conventions
 │   ├── tracker-system.md              docs/TRACKER.md schema + agent dispatch + V/O protocols
+│   ├── data-science-project-template.md  Starting point for a project's data science facts
 │   └── tools/                         24 per-tool rationale docs (5-section schema)
 │       ├── superpowers.md             Workflow-discipline skills
 │       ├── berry.md                   Evidence verifier (OpenRouter default)
@@ -806,6 +808,7 @@ claude-code-kit/
 - [`docs/philosophy.md`](docs/philosophy.md) — the "why" behind every rule
 - [`docs/workflow.md`](docs/workflow.md) — the 10-step development loop
 - [`docs/tracker-system.md`](docs/tracker-system.md) — TRACKER.md schema + Pre-Dispatch Protocol + V/O agent protocols
+- [`docs/data-science-project-template.md`](docs/data-science-project-template.md) — what the data science agent needs to know about a project
 - [`docs/corporate-tls.md`](docs/corporate-tls.md) — corporate TLS-intercepting proxy setup + `UV_NATIVE_TLS=1` default
 - [`docs/tools/`](docs/tools/) — one rationale doc per tool
 - [`CHANGELOG.md`](CHANGELOG.md) — change history

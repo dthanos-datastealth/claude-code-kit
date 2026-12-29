@@ -18,6 +18,20 @@
 
 ---
 
+## Data Science and Model Development
+
+Applies whenever work touches data used for training, testing or verification, or a model training run.
+
+1. **Use the data science agent.** Creating, changing, filtering, labelling, sampling or judging a data set, and planning or judging a training run, goes through the `claude-code-kit:data-scientist` agent. It carries the skills for each step and a checked list of authoritative sources.
+2. **Research before asking.** A question about data reaches the user only with measured figures from the project, authoritative sources, one recommendation and its cost.
+3. **Every number has a basis.** Each sample size, threshold and stop rule names the computation or source behind it, or is marked as a working assumption.
+4. **Compare before replacing.** Each change to a data set compares the counts per class with the previous version and reports every fall. Nothing is dropped silently.
+5. **Improve the skills each time.** Each piece of work ends with a review of the skills it used. General lessons go to the kit by pull request; project facts go to `docs/data-science/PROJECT.md` in the project.
+
+Steps: research → plan → small pilot → read the samples → scale → seal with a card → train with a guard → judge on held-out data → update the skills. This replaces steps 1–5 of the workflow order for data work; verification and review still apply. To start a project file, copy `~/.claude/docs/data-science-project-template.md`.
+
+---
+
 ## Explanatory Output Style
 The `explanatory-output-style` plugin installs a SessionStart hook that adds
 `★ Insight` blocks after code. Depth-reference:

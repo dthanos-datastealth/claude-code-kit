@@ -284,5 +284,8 @@ rest.
 - `scripts/upgrade.sh` — orchestrator
 - `plugins/claude-code-kit/skills/{upgrade,rollback,status}/SKILL.md` — slash
   command skills
+- `plugins/claude-code-kit/agents/data-scientist.md` — the data science agent;
+  its six skills sit beside the slash command skills and arrive with the
+  plugin upgrade
 - `uninstall.sh` — nuclear option (also cleans up `.kit-*` state files
   introduced by the upgrade tool)

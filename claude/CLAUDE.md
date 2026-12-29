@@ -230,7 +230,7 @@ list, re-run `install.sh` — `kit_copy_docs` populates it.
 | **huggingface-skills** | Any ML-engineering task touching the Hub. |
 | **claude-md-management** | `/revise-claude-md` at the end of a session that discovered new patterns. |
 | **remember** (`/remember`) | Session end with work mid-flight. |
-| **claude-code-kit** | This kit's own plugin. `/claude-code-kit:status` reports the installed channel, version and commit; `:upgrade` and `:rollback` drive the upgrade scripts; `:fix-notion-mcp-port` repairs the Notion re-auth port. |
+| **claude-code-kit** | This kit's own plugin. `/claude-code-kit:status` reports the installed channel, version and commit; `:upgrade` and `:rollback` drive the upgrade scripts; `:fix-notion-mcp-port` repairs the Notion re-auth port. Also ships the data science agent and its six skills (see "Data Science and Model Development"). |
 | **andrej-karpathy-skills** | Always on. Reduces overcomplication and unstated assumptions. |
 | **caveman** | Opt-in terse output when token cost dominates. Never overrides the mandatory rules above — it compresses how work is reported, not whether it meets the gates. |
 | **spec-kit** | Optional spec-first alternative for greenfield or multi-contributor work. The full playbook, including where this kit is stricter than upstream, is in `~/.claude/docs/tools/spec-kit.md`. Do not run it and `/feature-dev` for the same feature. |
@@ -369,3 +369,15 @@ Persistent memory lives at `~/.claude/projects/<your-project-encoded>/memory/`. 
 **Do NOT save** to memory: code patterns, git history, debugging solutions, or anything derivable from the codebase.
 
 > Note: Claude Code encodes your project directory path as a dash-separated string under `~/.claude/projects/`. For a project at `/home/alice/repos`, the encoded form is `-home-alice-repos`. The auto-memory hook resolves this for you.
+
+## Data Science and Model Development
+
+Applies whenever work touches data used for training, testing or verification, or a model training run.
+
+1. **Use the data science agent.** Creating, changing, filtering, labelling, sampling or judging a data set, and planning or judging a training run, goes through the `claude-code-kit:data-scientist` agent. It carries the skills for each step and a checked list of authoritative sources.
+2. **Research before asking.** A question about data reaches the user only with measured figures from the project, authoritative sources, one recommendation and its cost.
+3. **Every number has a basis.** Each sample size, threshold and stop rule names the computation or source behind it, or is marked as a working assumption.
+4. **Compare before replacing.** Each change to a data set compares the counts per class with the previous version and reports every fall. Nothing is dropped silently.
+5. **Improve the skills each time.** Each piece of work ends with a review of the skills it used. General lessons go to the kit by pull request; project facts go to `docs/data-science/PROJECT.md` in the project.
+
+Steps: research → plan → small pilot → read the samples → scale → seal with a card → train with a guard → judge on held-out data → update the skills. This replaces steps 1–5 of the workflow order for data work; verification and review still apply. To start a project file, copy `~/.claude/docs/data-science-project-template.md`.
